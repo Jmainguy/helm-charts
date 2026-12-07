@@ -3,7 +3,7 @@ name: hockey
 description: A Helm chart for deploying hockey with a redis service
 type: application
 version: 0.1.4
-appVersion: "v1.15.0"
+appVersion: "v1.15.1"
 dependencies:
   - name: helm-webapp
     alias: webapp
