@@ -1,13 +1,13 @@
 apiVersion: v2
 name: istio
-version: 1.30.3
+version: 1.31.5
 dependencies:
   - name: base
-    version: 1.30.8
-    repository: https://istio-release.storage.googleapis.com/charts
+    version: 1.31.5
+    repository: https://blob.istio.io/istio-release/charts
   - name: istiod
-    version: 1.30.8
-    repository: https://istio-release.storage.googleapis.com/charts
+    version: 1.31.5
+    repository: https://blob.istio.io/istio-release/charts
   - name: gateway
-    version: 1.30.8
-    repository: https://istio-release.storage.googleapis.com/charts
+    version: 1.31.5
+    repository: https://blob.istio.io/istio-release/charts
