@@ -1,0 +1,18 @@
+{{- if and .Values.ha.enabled .Values.ha.storage.expandedSize }}
+{{- range $role := list "primary" "standby" }}
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: data-{{ $.Values.ha.name }}-{{ $role }}-0
+  annotations:
+    argocd.argoproj.io/sync-options: Prune=false,Delete=false,ServerSideApply=false
+spec:
+  accessModes:
+    - ReadWriteOnce
+  storageClassName: {{ $.Values.ha.storage.storageClassName }}
+  resources:
+    requests:
+      storage: {{ $.Values.ha.storage.expandedSize }}
+{{- end }}
+{{- end }}
