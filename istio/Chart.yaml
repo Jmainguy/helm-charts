@@ -3,11 +3,11 @@ name: istio
 version: 1.32.1
 dependencies:
   - name: base
-    version: 1.32.1
+    version: 1.32.2
     repository: https://blob.istio.io/istio-release/charts
   - name: istiod
-    version: 1.32.1
+    version: 1.32.2
     repository: https://blob.istio.io/istio-release/charts
   - name: gateway
-    version: 1.32.1
+    version: 1.32.2
     repository: https://blob.istio.io/istio-release/charts
