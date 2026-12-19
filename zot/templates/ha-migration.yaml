@@ -85,7 +85,7 @@ spec:
     spec:
       nodeSelector:
         kubernetes.io/hostname: {{ $instance.nodeName }}
-{{- with $.Values.ha.initContainers }}
+{{- with concat ($.Values.ha.initContainers | default list) ($instance.initContainers | default list) }}
       initContainers:
 {{ toYaml . | indent 8 }}
 {{- end }}
