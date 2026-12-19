@@ -25,11 +25,17 @@ spec:
         failoverPriority:
           - zotregistry.dev/ha-role=primary
     outlierDetection:
+{{- if .Values.virtualService.preferReadyPrimary }}
+      # Istio needs outlierDetection for priority routing. Do not eject a Ready primary.
+      consecutive5xxErrors: 0
+      consecutiveGatewayErrors: 0
+{{- else }}
       consecutive5xxErrors: 1
       consecutiveGatewayErrors: 1
       interval: 1s
       baseEjectionTime: 30s
       maxEjectionPercent: 100
+{{- end }}
 ---
 {{- range $role := list "primary" "standby" }}
 {{- $instance := index $.Values.ha $role }}

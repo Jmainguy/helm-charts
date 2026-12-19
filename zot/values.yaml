@@ -1,4 +1,6 @@
 virtualService:
+  # Use Kubernetes readiness alone for HA failover.
+  preferReadyPrimary: false
   hosts:
     - "zot.soh.re"
 service:

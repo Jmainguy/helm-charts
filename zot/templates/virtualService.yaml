@@ -32,3 +32,9 @@ spec:
             host: {{ .Values.service.name }}.{{ .Release.Namespace }}.svc.cluster.local
             port:
               number: {{ .Values.service.targetPort }}
+{{- if and .Values.ha.enabled .Values.virtualService.preferReadyPrimary }}
+      retries:
+        attempts: 2
+        retryOn: connect-failure,refused-stream
+        retryRemoteLocalities: false
+{{- end }}
