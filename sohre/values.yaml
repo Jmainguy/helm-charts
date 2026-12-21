@@ -4,7 +4,7 @@ replicaCount: 2
 image:
   repository: zot.soh.re/jmainguy
   name: soh.re
-  tag: v1.3.0
+  tag: v1.7.1
   pullPolicy: IfNotPresent
 
 service:
