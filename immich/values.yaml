@@ -67,6 +67,9 @@ immich:
         enabled: false
   
   machine-learning:
+    controllers:
+      main:
+        strategy: Recreate
     enabled: true
     image:
       repository: ghcr.io/immich-app/immich-machine-learning
