@@ -57,6 +57,9 @@ immich:
   
   # Immich components
   server:
+    controllers:
+      main:
+        strategy: Recreate
     enabled: true
     image:
       repository: ghcr.io/immich-app/immich-server
